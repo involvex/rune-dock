@@ -1,0 +1,4 @@
+# Windows debug builds overflow the default 1 MiB main-thread stack when creating
+# a transparent DirectComposition window. Keep cargo run / rune dev usable.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=/STACK:8388608"]
